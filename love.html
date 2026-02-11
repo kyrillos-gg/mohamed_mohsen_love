@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever Love 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f0f0f5 0%, #e0e0e8 100%);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+        color: #333;
+    }
+
+    .floating-emoji {
+        position: absolute;
+        bottom: -50px;
+        font-size: 26px;
+        animation: floatUp linear infinite;
+        opacity: 0;
+        pointer-events: none;
+        text-shadow: 0 0 5px #ddd, 0 0 10px #ccc;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0;}
+        20% { opacity: 0.8;}
+        80% { opacity: 0.8;}
+        100% { transform: translateY(-110vh) scale(1.5); opacity: 0;}
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 420px;
+        z-index: 100;
+        position: relative;
+        color: #333;
+    }
+
+    h1 {
+        font-family: 'Dancing Script', cursive;
+        color: #d63384;
+        font-size: 3.5em;
+        margin: 0 0 10px 0;
+    }
+
+    p {
+        font-size: 1.1em;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    input {
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        background: #f7f7f7;
+        width: 70%;
+        margin-bottom: 15px;
+        outline: none;
+        font-size: 1.1em;
+        text-align: center;
+        color: #333;
+    }
+
+    button {
+        background: linear-gradient(45deg, #ff6b6b, #d63384);
+        color: white;
+        border: none;
+        padding: 12px 35px;
+        border-radius: 12px;
+        font-size: 1.1em;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        font-weight: 600;
+    }
+    button:hover { transform: translateY(-2px); }
+
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 1s forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+
+    .error {
+        color: #e74c3c;
+        font-weight: 500;
+        margin-top: 10px;
+        display: none;
+    }
+
+    #message-text {
+        line-height: 1.8;
+        font-size: 1.1em;
+        color: #333;
+        padding: 10px;
+        opacity: 0;
+        transition: opacity 1.5s ease-in;
+        text-align: justify;
+    }
+    .text-visible { opacity: 1 !important; }
+
+    /* Scrollable message page */
+    #message-page {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    #gallery-wrapper { max-width: 90vw; width: 500px; padding-top: 50px; }
+    #gallery-container { position: relative; width: 320px; height: 450px; margin: 0 auto; perspective: 1000px; }
+    .card {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: white;
+        padding: 15px 15px 60px 15px;
+        box-sizing: border-box;
+        border-radius: 5px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .card img, .card video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 3px;
+        pointer-events: none;
+    }
+    .card::after {
+        content: 'Our Moment';
+        position: absolute;
+        bottom: 15px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        color: #d63384;
+    }
+    .swipe-left { animation: flyLeft 0.8s forwards; }
+    .swipe-right { animation: flyRight 0.8s forwards; }
+    @keyframes flyLeft { to { transform: translate(-150%, -20%) rotate(-30deg); opacity: 0; } }
+    @keyframes flyRight { to { transform: translate(150%, 20%) rotate(30deg); opacity: 0; } }
+</style>
+</head>
+
+<body>
+
+<audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="login-page" class="container fade-in">
+    <h1>Hello, My Heart 🤍</h1>
+    <p>Enter the key to our world...</p>
+    <input type="password" id="password-input" placeholder="Enter Password">
+    <br>
+    <button onclick="attemptLogin()">Unlock The Memories ✨</button>
+    <p id="error-msg" class="error"></p> 
+</div>
+
+<div id="message-page" class="container hidden">
+    <h1 style="text-align: center;">For You, My Love</h1>
+    <div id="message-text">
+        <!-- الكلام الطويل -->
+        <p>إنتي مش بس حد بحبه، إنتي صاحبة عمري،</p>
+        <p>الواحدة اللي بحس معاها إن الدنيا أهدى شوية، وإن في أمان، وفي حد فاهمني حتى وأنا ساكت، وحد مستعد يسمعني من غير ما أشرح كتير.</p>
+        <p>وأيوه… إحنا بنتخانق. بنعاند، ونزهق بعض، وفي أيام بنقفل في وش بعض ونقول خلاص. بس الغريبة ولا مرة حسّيت إني عايز أبعد بجد.</p>
+        <p>الخناقات بينا عمرها ما كانت قلة حب ولا قله تفاهم دي كانت دايمًا عشان كل واحد فينا خايف على التاني زيادة عن اللزوم. نزعق؟ آه. نزعل؟ كتير. بس في الآخر بنرجع نضحك كأن ولا حاجة حصلت… والضحكة دي بتيجي من قلب الخناقة.</p>
+        <p>إنتي مش بس حبيبتي، إنتي شريكتي في الهبل، في الضحك من غير سبب، وفي الزعل اللي بيطول، وفي الدلع اللي يبوظ أي خناقة مهما كانت.</p>
+        <p>معاكي اتعلمت إن الحب مش بس كلام حلو، الحب إننا نزهق بعض ونرجع نشتاق، نختلف ونرجع أقرب نقع ونقوم وإيدينا في إيد بعض.</p>
+        <p>يمكن ما بوعدش بحاجات كبيرة، ولا بعرف أقول كلام صح، بس بوعدك بحاجة واحدة بس: إني افضل جمبك، زي ما أنا، وبحاول دايمًا أبقى أحسن عشانك.</p>
+        <p>يمكن اتعصب، ويمكن أضايقك من غير ما أقصد، بس عمري ما شكّيت لحظة إنك اختياري. إنتي اللي بحبها بكل تفاصيلها، حتى في عصبيتك وفي زعلك وفي عنادك اللي الي زهقتي بس بحبه.</p>
+        <p>السايت ده معمول عشان يفكرك بحاجة بسيطة بس مهمة: إنك مش مرور في حياتي، إنتي جزء منها. اختيار ثابت مش حاجة مؤقته وإن وجودك معايا فارق ومهم، وإني كل يوم بختارك من جديد… حتى وإحنا متخانقين. الخناقة معاكي أهون من الهدوء من غيرك… وأنا باختراك في الحالتين.</p>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+        <button onclick="startGallery()">Next / View Our Story 🎬</button>
+    </div>
+</div>
+
+<div id="gallery-wrapper" class="hidden fade-in">
+    <div id="gallery-container"></div>
+    <p style="color: #333; font-weight: 700; margin-top: 20px;">Tap/Click to toss the cards and reveal the next memory! 👆</p>
+</div>
+
+<div id="final-promise" class="hidden fade-in">
+    <div style="max-width: 90%; max-height: 80vh; overflow-y: auto; padding: 20px; background: rgba(0,0,0,0.85); border-radius: 20px;">
+        <h1 style="font-size:4em;color:#ffebf0;margin-bottom:20px;">A Final Promise</h1>
+        <p style="font-size:1.8em; line-height:1.5; color:#f0f0f0; text-align: justify;">
+            من أول يوم عرفنا بعض في 7/6/2019، حسّيت إن حياتي اتغيّرت.<br>
+            كل يوم معاك بيبقى أحلى من اللي قبله،<br>
+            وكل لحظة معاكي بتحسّسني إن الدنيا ليها طعم تاني.<br><br>
+            إنتي مش بس حبيبتي، إنتي قلبي وراحتي،<br>
+            اللي معاه بحس بالأمان، وبضحك من قلبي، وبسهر عشان نفكّر في بعض.<br>
+            وجودك في حياتي مخلّي كل حاجة بسيطة تبقى مهمة،<br>
+            وكل يوم معاك بحس إني محظوظ أكتر من أي حد.<br><br>
+            أنا مش بوعدك حياة كاملة من غير مشاكل،<br>
+            بس بوعدك إن قلبي ليكي دايمًا،<br>
+            وإن كل خطوة جاية هتكون وإحنا سوا،<br>
+            وإني هفضل أحبك… النهارده وبكره وطول العمر.
+        </p>
+    </div>
+</div>
+
+
+<script>
+const password = "طب تمانيه";
+const sweetHints = [
+    "ده مش الكود، جرّب تاني 🤍",
+    "فكّر في كلمة سهلة بنقولها 🤍",
+    "مفيش أرقام، كلمة عربية 🤍",
+    "افتكر أول حاجة بنقولها لبعض 🤍"
+];
+const mediaFiles = [
+    'img1.jpeg','img2.jpeg','img3.jpeg','img4.jpeg','img5.jpeg',
+    'img6.jpeg','img7.jpeg','img8.jpeg','img9.jpeg','img10.jpeg',
+    'img11.jpeg','img12.jpeg','img13.jpeg','img14.jpeg','img15.jpeg',
+    'img16.jpeg','img17.jpeg','img18.jpeg','img19.jpeg','img20.jpeg',
+    'vid1.mp4','vid2.mp4','vid3.mp4','vid4.mp4'
+];
+
+function attemptLogin() {
+    const input = document.getElementById('password-input').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+    const music = document.getElementById('bg-music');
+    if(input === password) {
+        music.play().catch(() => {});
+        document.getElementById('login-page').classList.add('hidden');
+        document.getElementById('message-page').classList.remove('hidden');
+        setTimeout(() => document.getElementById('message-text').classList.add('text-visible'), 500);
+    } else {
+        errorMsg.innerText = sweetHints[Math.floor(Math.random()*sweetHints.length)];
+        errorMsg.style.display = 'block';
+    }
+}
+
+function startGallery() {
+    document.getElementById('message-page').classList.add('hidden');
+    document.getElementById('gallery-wrapper').classList.remove('hidden');
+    initStack();
+}
+
+function initStack() {
+    const container = document.getElementById('gallery-container');
+    container.innerHTML = '';
+    [...mediaFiles].reverse().forEach((file, index) => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.style.transform = `rotate(${Math.random()*10-5}deg)`;
+        card.style.zIndex = index;
+        if(file.endsWith('.mp4')) {
+            const vid = document.createElement('video');
+            vid.src = file;
+            vid.loop = true;
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.autoplay = true;
+            card.appendChild(vid);
+        } else {
+            const img = document.createElement('img');
+            img.src = file;
+            card.appendChild(img);
+        }
+        card.onclick = function() {
+            const dir = Math.random()>0.5?'swipe-right':'swipe-left';
+            card.classList.add(dir);
+            setTimeout(() => {
+                card.remove();
+                if(container.children.length === 0) {
+                    document.getElementById('gallery-wrapper').classList.add('hidden');
+                    document.getElementById('final-promise').classList.remove('hidden');
+                }
+            }, 800);
+        };
+        container.appendChild(card);
+    });
+}
+
+(function createBackground() {
+    const emojis = ['🤍','✨','🌹','💍','❤️'];
+    setInterval(() => {
+        const el = document.createElement('div');
+        el.classList.add('floating-emoji');
+        el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = Math.random()*100+'vw';
+        el.style.animationDuration = (4+Math.random()*3)+'s';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+    }, 300);
+})();
+</script>
+
+</body>
+</html>
